@@ -31,5 +31,16 @@
 - $\alpha = 0.1$
 - $\gamma = 0.9$
 
-## 作者資訊
-- **張凱翔 (Ken)** - 國立中興大學 資訊管理學系研究所 (NCHU MIS)
+## 實驗結果圖表
+
+### 學習曲線比較 (Learning Curve)
+![Learning Curve](learning_curve.png)
+從學習曲線可以明顯看出：
+- **Q-learning** 由於是 Off-policy 演算法，學習時總是假設未來會採取最佳動作 (Max)，忽略了實際 $\epsilon$-greedy 探索時會跌落懸崖的機率，因此雖然學到了最邊緣的捷徑，但實際上平均 Reward 非常低（常常摔下懸崖）。
+- **SARSA** 作為 On-policy 演算法，由於預測與實際行為相同，把探索時可能跌落懸崖的風險也計算進去，因此很快學會了「繞道而行」，維持較高且穩定的平均 Reward。
+
+### 策略比較 (Policy Comparison)
+![Policy Comparison](policy_comparison.png)
+從兩者的收斂策略網格圖可觀察到其鮮明的偏好差異：
+- **Q-learning (上圖)** 選擇了緊貼著懸崖邊緣的最佳捷徑。
+- **SARSA (下圖)** 則選擇了一條遠離懸崖的安全路徑 (Safe Path)，寧願多走幾步以降低隨機探索帶來的毀滅性懲罰 (-100)。
